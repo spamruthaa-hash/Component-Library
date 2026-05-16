@@ -1,0 +1,107 @@
+.ds-toggle {
+  --toggle-primary: rgb(28, 64, 202);
+  --toggle-primary-hover: rgb(4, 35, 154);
+  --toggle-primary-10: rgb(237, 240, 253);
+  --toggle-neutral-40: rgb(227, 228, 229);
+  --toggle-neutral-50: rgb(215, 217, 219);
+  --toggle-neutral-90: rgb(154, 161, 166);
+  --toggle-disabled-on: rgb(119, 137, 212);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(32, 40, 46);
+  cursor: pointer;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.ds-toggle__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.ds-toggle__track {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 32px;
+  height: 16px;
+  flex: 0 0 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--toggle-neutral-40);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-toggle__thumb {
+  position: absolute;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  transition: left 0.15s ease, background-color 0.15s ease;
+}
+
+.ds-toggle--checked .ds-toggle__track {
+  background: var(--toggle-primary);
+}
+
+.ds-toggle--checked .ds-toggle__thumb {
+  left: 18px;
+}
+
+.ds-toggle:hover:not(.ds-toggle--disabled) .ds-toggle__track,
+.ds-toggle--state-hover .ds-toggle__track {
+  background: var(--toggle-primary-10);
+}
+
+.ds-toggle:hover:not(.ds-toggle--disabled).ds-toggle--checked .ds-toggle__track,
+.ds-toggle--state-hover.ds-toggle--checked .ds-toggle__track {
+  background: var(--toggle-primary-hover);
+}
+
+.ds-toggle__input:focus-visible + .ds-toggle__track,
+.ds-toggle--state-focus .ds-toggle__track {
+  border-color: black;
+  box-shadow: inset 0 0 0 2px white;
+}
+
+.ds-toggle--state-focus:not(.ds-toggle--checked) .ds-toggle__track,
+.ds-toggle__input:focus-visible + .ds-toggle__track {
+  background: var(--toggle-neutral-40);
+}
+
+.ds-toggle--state-focus.ds-toggle--checked .ds-toggle__track {
+  background: var(--toggle-primary);
+}
+
+.ds-toggle--disabled {
+  cursor: not-allowed;
+}
+
+.ds-toggle--disabled .ds-toggle__label {
+  color: var(--toggle-neutral-90);
+}
+
+.ds-toggle--disabled .ds-toggle__track,
+.ds-toggle--state-disabled .ds-toggle__track {
+  background: var(--toggle-neutral-50);
+}
+
+.ds-toggle--disabled.ds-toggle--checked .ds-toggle__track,
+.ds-toggle--state-disabled.ds-toggle--checked .ds-toggle__track {
+  background: var(--toggle-disabled-on);
+}
+
+.ds-toggle--disabled .ds-toggle__thumb,
+.ds-toggle--state-disabled .ds-toggle__thumb {
+  background: rgba(255, 255, 255, 0.75);
+}

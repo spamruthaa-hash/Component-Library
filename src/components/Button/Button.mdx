@@ -1,0 +1,36 @@
+import { Meta, Title, Controls, Canvas } from '@storybook/blocks';
+import * as ButtonStories from './Button.stories.tsx';
+import { Button } from './Button';
+
+<Meta of={ButtonStories} />
+
+<Title>Button</Title>
+
+Buttons communicate an action to happen on user interaction.
+
+<Canvas withSource={false}>
+  <Button
+    category="primary"
+    type="secondary"
+    size="M"
+    onClick={() =>
+      window.open(
+        'https://www.figma.com/design/QRLnxw6MkDUnF281JJ4bJ2/PubC_-Style-and-Component-Library?node-id=30-87',
+        '_blank',
+        'noopener,noreferrer'
+      )
+    }
+  >
+    View in Figma
+  </Button>
+</Canvas>
+
+## Example
+
+This is the default Button. You can change the properties using the controls below.
+
+<Canvas of={ButtonStories.Primary} />
+
+## Properties
+
+<Controls of={ButtonStories.Playground} />

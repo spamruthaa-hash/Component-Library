@@ -1,0 +1,161 @@
+/* Input Wrapper */
+.ds-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: 400px;
+  min-width: 120px;
+}
+
+/* Label */
+.ds-input-label {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(53, 66, 77); /* Neutral-120 */
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ds-input-required {
+  color: rgb(209, 11, 0); /* Red-60 */
+  margin-left: 4px;
+}
+
+/* Input Container (holds input + icons) */
+.ds-input-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  background-color: white;
+  border: 1px solid rgb(236, 238, 238); /* Neutral-30 */
+  border-radius: 4px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  box-sizing: border-box; /* Ensure borders and shadows don't affect width */
+}
+
+.ds-input-container--small {
+  height: 24px;
+}
+
+.ds-input-container--medium {
+  height: 28px;
+}
+
+.ds-input-container--large {
+  height: 36px;
+}
+
+/* Hover state */
+.ds-input-container:hover:not(.ds-input-container--disabled) {
+  border-color: rgb(194, 198, 202); /* Neutral-60 */
+}
+
+/* Focus state - applied only during keyboard navigation */
+.ds-input-container:has(.ds-input:focus-visible):not(.ds-input-container--disabled) {
+  border-color: rgb(0, 0, 0); /* Black */
+  box-shadow: 0 0 0 1px rgb(0, 0, 0); /* Use box-shadow instead of outline to prevent width change */
+}
+
+/* Error state */
+.ds-input-container--error {
+  border-color: rgb(209, 11, 0); /* Red-60 */
+}
+
+.ds-input-container--error:has(.ds-input:focus-visible) {
+  box-shadow: 0 0 0 1px rgb(209, 11, 0); /* Use box-shadow instead of outline */
+}
+
+/* Disabled state */
+.ds-input-container--disabled {
+  background-color: rgb(251, 251, 251); /* Neutral-10 */
+  border-color: rgb(236, 238, 238); /* Neutral-30 */
+  cursor: not-allowed;
+}
+
+/* Input Icon */
+.ds-input-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: rgb(53, 66, 77); /* Neutral-120 */
+}
+
+.ds-input-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* Disabled icon */
+.ds-input-container--disabled .ds-input-icon {
+  color: rgb(154, 161, 166); /* Neutral-90 */
+}
+
+/* Base Input */
+.ds-input {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: -0.5px;
+  
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: rgb(53, 66, 77); /* Neutral-120 */
+  height: 100%;
+  padding: 2px 0;
+}
+
+.ds-input::placeholder {
+  color: rgb(134, 142, 148); /* Neutral-100 */
+}
+
+.ds-input:disabled {
+  cursor: not-allowed;
+  color: rgb(93, 104, 113); /* Neutral-110 */
+}
+
+.ds-input:disabled::placeholder {
+  color: rgb(154, 161, 166); /* Neutral-90 */
+}
+
+/* Remove default browser styling */
+.ds-input:focus {
+  outline: none;
+}
+
+/* Size variations */
+.ds-input--small {
+  font-size: 14px;
+}
+
+.ds-input--medium {
+  font-size: 16px;
+}
+
+.ds-input--large {
+  font-size: 16px;
+}
+
+/* Helper and Error Messages */
+.ds-input-message {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  margin: 0;
+}
+
+.ds-input-message--helper {
+  color: rgb(134, 142, 148); /* Neutral-100 */
+}
+
+.ds-input-message--error {
+  color: rgb(209, 11, 0); /* Red-60 */
+}

@@ -1,0 +1,144 @@
+/* Base Icon Styles */
+.ds-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  padding: 4px;
+  transition: all 0.2s ease;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Interactive icons (with onClick) behave like buttons */
+.ds-icon--interactive {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font: inherit;
+}
+
+.ds-icon--interactive:disabled,
+.ds-icon--disabled {
+  cursor: not-allowed;
+}
+
+/* Icon content wrapper */
+.ds-icon__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+/* Size S: 24x24px container, 16x16px icon */
+.ds-icon--size-S {
+  width: 24px;
+  height: 24px;
+}
+
+.ds-icon--size-S .ds-icon__content {
+  width: 16px;
+  height: 16px;
+}
+
+.ds-icon--size-S .ds-icon__content svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Size M: 28x28px container, 20x20px icon */
+.ds-icon--size-M {
+  width: 28px;
+  height: 28px;
+}
+
+.ds-icon--size-M .ds-icon__content {
+  width: 20px;
+  height: 20px;
+}
+
+.ds-icon--size-M .ds-icon__content svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* State: Default - No background */
+.ds-icon--state-default {
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+
+/* State: Hover - Light primary background */
+.ds-icon--state-hover,
+.ds-icon--interactive:hover:not(:disabled):not(.ds-icon--disabled) {
+  background-color: rgb(237, 240, 253); /* Primary-10 */
+  border: 1px solid transparent;
+}
+
+/* State: Focus - Black border */
+.ds-icon--state-focus,
+.ds-icon--interactive:focus-visible:not(:disabled):not(.ds-icon--disabled) {
+  background-color: transparent;
+  border: 1px solid rgb(0, 0, 0); /* Black */
+  outline: none;
+}
+
+/* State: Click/Active - Darker primary background */
+.ds-icon--state-click,
+.ds-icon--interactive:active:not(:disabled):not(.ds-icon--disabled) {
+  background-color: rgb(225, 230, 255); /* Primary-20 */
+  border: 1px solid transparent;
+}
+
+/* State: Disabled - Gray background with reduced opacity */
+.ds-icon--state-disabled,
+.ds-icon--disabled {
+  background-color: rgb(246, 247, 247); /* Neutral-20 */
+  border: 1px solid transparent;
+  opacity: 0.5;
+}
+
+/* Ensure SVG icons inherit color from parent */
+.ds-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Color inheritance for icon content */
+.ds-icon__content svg path,
+.ds-icon__content svg circle,
+.ds-icon__content svg rect,
+.ds-icon__content svg line,
+.ds-icon__content svg polyline,
+.ds-icon__content svg polygon {
+  stroke: currentColor;
+  fill: none;
+}
+
+/* For filled icons */
+.ds-icon__content svg[data-filled="true"] path,
+.ds-icon__content svg[data-filled="true"] circle,
+.ds-icon__content svg[data-filled="true"] rect {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Remove default button styling for interactive icons */
+.ds-icon--interactive {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 4px;
+  margin: 0;
+}
+
+/* Focus ring for keyboard navigation */
+.ds-icon--interactive:focus {
+  outline: none;
+}
+
+.ds-icon--interactive:focus-visible {
+  border: 1px solid rgb(0, 0, 0);
+}

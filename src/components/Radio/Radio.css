@@ -1,0 +1,92 @@
+.ds-radio {
+  --radio-primary: rgb(28, 64, 202);
+  --radio-primary-hover: rgb(4, 35, 154);
+  --radio-primary-10: rgb(237, 240, 253);
+  --radio-neutral-30: rgb(236, 238, 238);
+  --radio-neutral-50: rgb(215, 217, 219);
+  --radio-neutral-60: rgb(194, 198, 202);
+  --radio-neutral-90: rgb(154, 161, 166);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(32, 40, 46);
+  cursor: pointer;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.ds-radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.ds-radio__circle {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border: 1px solid var(--radio-neutral-60);
+  border-radius: 50%;
+  background: white;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-radio__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.ds-radio--checked .ds-radio__circle {
+  border-color: var(--radio-primary);
+}
+
+.ds-radio--checked .ds-radio__dot {
+  background: var(--radio-primary);
+}
+
+.ds-radio:hover:not(.ds-radio--disabled) .ds-radio__circle,
+.ds-radio--state-hover .ds-radio__circle {
+  background: var(--radio-primary-10);
+  border-color: var(--radio-primary-hover);
+}
+
+.ds-radio:hover:not(.ds-radio--disabled).ds-radio--checked .ds-radio__dot,
+.ds-radio--state-hover.ds-radio--checked .ds-radio__dot {
+  background: var(--radio-primary-hover);
+}
+
+.ds-radio__input:focus-visible + .ds-radio__circle,
+.ds-radio--state-focus .ds-radio__circle {
+  box-shadow: 0 0 0 1px black, inset 0 0 0 2px white;
+}
+
+.ds-radio--disabled {
+  cursor: not-allowed;
+}
+
+.ds-radio--disabled .ds-radio__label {
+  color: var(--radio-neutral-90);
+}
+
+.ds-radio--disabled .ds-radio__circle,
+.ds-radio--state-disabled .ds-radio__circle {
+  border-color: var(--radio-neutral-50);
+  background: var(--radio-neutral-30);
+}
+
+.ds-radio--disabled.ds-radio--checked .ds-radio__dot,
+.ds-radio--state-disabled.ds-radio--checked .ds-radio__dot {
+  background: var(--radio-neutral-90);
+}

@@ -1,0 +1,343 @@
+/* Dropdown Wrapper */
+.ds-dropdown-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: 400px;
+  min-width: 120px;
+  position: relative;
+}
+
+/* Label */
+.ds-dropdown-label {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(53, 66, 77); /* Neutral-120 */
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ds-dropdown-required {
+  color: rgb(209, 11, 0); /* Red-60 */
+  margin-left: 4px;
+}
+
+/* Dropdown Container */
+.ds-dropdown-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  background-color: white;
+  border: 1px solid rgb(236, 238, 238); /* Neutral-30 */
+  border-radius: 4px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  box-sizing: border-box; /* Ensure outline doesn't affect width */
+}
+
+/* Searchable variant needs padding at container level */
+.ds-dropdown-container--searchable {
+  padding: 0 8px;
+  gap: 8px;
+}
+
+/* Hover state */
+.ds-dropdown-container:hover:not(.ds-dropdown-container--disabled) {
+  border-color: rgb(194, 198, 202); /* Neutral-60 */
+}
+
+/* Open state */
+.ds-dropdown-container--open:not(.ds-dropdown-container--disabled) {
+  border-color: rgb(194, 198, 202); /* Neutral-60 */
+}
+
+/* Focus state - applied only during keyboard navigation */
+.ds-dropdown-container:has(.ds-dropdown-button:focus-visible):not(.ds-dropdown-container--disabled),
+.ds-dropdown-container:has(.ds-dropdown-input:focus-visible):not(.ds-dropdown-container--disabled) {
+  border-color: rgb(0, 0, 0); /* Black */
+  box-shadow: 0 0 0 1px rgb(0, 0, 0); /* Use box-shadow instead of outline to prevent width change */
+}
+
+/* Error state */
+.ds-dropdown-container--error {
+  border-color: rgb(209, 11, 0); /* Red-60 */
+}
+
+.ds-dropdown-container--error:has(.ds-dropdown-button:focus-visible),
+.ds-dropdown-container--error:has(.ds-dropdown-input:focus-visible) {
+  box-shadow: 0 0 0 1px rgb(209, 11, 0); /* Use box-shadow instead of outline */
+}
+
+/* Disabled state */
+.ds-dropdown-container--disabled {
+  background-color: rgb(251, 251, 251); /* Neutral-10 */
+  border-color: rgb(236, 238, 238); /* Neutral-30 */
+  cursor: not-allowed;
+}
+
+/* Dropdown Button (Standard variant) */
+.ds-dropdown-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 2px 8px;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: -0.5px;
+  color: rgb(53, 66, 77); /* Neutral-120 */
+  text-align: left;
+}
+
+.ds-dropdown-button:disabled {
+  cursor: not-allowed;
+}
+
+/* Placeholder state */
+.ds-dropdown-button--placeholder {
+  color: rgb(134, 142, 148); /* Neutral-100 */
+}
+
+.ds-dropdown-container--disabled .ds-dropdown-button {
+  color: rgb(154, 161, 166); /* Neutral-90 */
+}
+
+/* Dropdown Input (Searchable variant) */
+.ds-dropdown-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 2px 0; /* No horizontal padding - container handles it */
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: -0.5px;
+  color: rgb(53, 66, 77); /* Neutral-120 */
+}
+
+.ds-dropdown-input::placeholder {
+  color: rgb(134, 142, 148); /* Neutral-100 */
+}
+
+.ds-dropdown-input:disabled {
+  cursor: not-allowed;
+  color: rgb(154, 161, 166); /* Neutral-90 */
+}
+
+.ds-dropdown-input:disabled::placeholder {
+  color: rgb(154, 161, 166); /* Neutral-90 */
+}
+
+/* Remove browser default focus ring */
+.ds-dropdown-input:focus {
+  outline: none;
+}
+
+/* Dropdown Text */
+.ds-dropdown-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dropdown Icon Button (for searchable variant toggle) */
+.ds-dropdown-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.ds-dropdown-icon-button:disabled {
+  cursor: not-allowed;
+}
+
+.ds-dropdown-icon-button:focus-visible {
+  outline: 2px solid rgb(0, 0, 0);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Dropdown Icon */
+.ds-dropdown-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: rgb(53, 66, 77); /* Neutral-120 */
+}
+
+.ds-dropdown-icon svg {
+  /* Let SVG use its natural size (10x5) - don't force it */
+  display: block;
+}
+
+.ds-dropdown-container--disabled .ds-dropdown-icon,
+.ds-dropdown-icon-button:disabled .ds-dropdown-icon {
+  color: rgb(154, 161, 166); /* Neutral-90 */
+}
+
+/* Dropdown Menu */
+.ds-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-height: 240px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid rgb(194, 198, 202); /* Neutral-60 */
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+/* Dropdown Option (Size M - for input fields) */
+.ds-dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 16px 6px 8px; /* Match Figma: 6px vertical, 8px left, 16px right */
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px; /* Font-Size/XS from Figma */
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0px; /* Letter-spacing/S from Figma */
+  color: rgb(53, 66, 77); /* Neutral-120 */
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  user-select: none;
+}
+
+/* Hover state - applies to both selected and unselected */
+.ds-dropdown-option:hover:not(.ds-dropdown-option--disabled):not(.ds-dropdown-option--no-results) {
+  background-color: rgb(237, 240, 253); /* Primary-10 - light blue hover */
+}
+
+/* Highlighted (keyboard navigation) state */
+.ds-dropdown-option--highlighted:not(.ds-dropdown-option--disabled):not(.ds-dropdown-option--no-results) {
+  background-color: rgb(225, 230, 255); /* Primary-20 - for keyboard/click */
+}
+
+/* Selected items have white background by default, checkmark shows selection */
+.ds-dropdown-option--selected {
+  background-color: white; /* Default: white background, checkmark visible */
+}
+
+/* Selected item on hover gets Primary-10, same as unselected hover */
+.ds-dropdown-option--selected:hover:not(.ds-dropdown-option--highlighted) {
+  background-color: rgb(237, 240, 253); /* Primary-10 on hover */
+}
+
+/* Selected item when highlighted (clicked/keyboard) gets Primary-20 */
+.ds-dropdown-option--selected.ds-dropdown-option--highlighted {
+  background-color: rgb(225, 230, 255); /* Primary-20 for active/click state */
+}
+
+.ds-dropdown-option--disabled {
+  color: rgb(134, 142, 148); /* Neutral-100 from Figma */
+  background-color: rgb(251, 251, 251); /* Neutral-10 */
+  cursor: not-allowed;
+}
+
+.ds-dropdown-option--no-results {
+  color: rgb(134, 142, 148); /* Neutral-100 */
+  cursor: default;
+  justify-content: center;
+  font-style: italic;
+}
+
+/* Dropdown Option Icon (checkmark for selected items) */
+.ds-dropdown-option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: rgb(53, 66, 77); /* Neutral-120 */
+}
+
+.ds-dropdown-option-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.ds-dropdown-option--disabled .ds-dropdown-option-icon {
+  color: rgb(134, 142, 148); /* Neutral-100 for disabled */
+}
+
+/* Dropdown Option Text */
+.ds-dropdown-option-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Helper and Error Messages */
+.ds-dropdown-message {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  margin: 0;
+}
+
+.ds-dropdown-message--helper {
+  color: rgb(134, 142, 148); /* Neutral-100 */
+}
+
+.ds-dropdown-message--error {
+  color: rgb(209, 11, 0); /* Red-60 */
+}
+
+/* Custom scrollbar for dropdown menu */
+.ds-dropdown-menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ds-dropdown-menu::-webkit-scrollbar-track {
+  background: rgb(251, 251, 251); /* Neutral-10 */
+  border-radius: 4px;
+}
+
+.ds-dropdown-menu::-webkit-scrollbar-thumb {
+  background: rgb(194, 198, 202); /* Neutral-60 */
+  border-radius: 4px;
+}
+
+.ds-dropdown-menu::-webkit-scrollbar-thumb:hover {
+  background: rgb(134, 142, 148); /* Neutral-100 */
+}

@@ -1,0 +1,599 @@
+/* Base Button Styles */
+.ds-button {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  line-height: 20px;
+  box-sizing: border-box;
+}
+
+.ds-button:disabled,
+.ds-button--disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ds-button--full-width {
+  width: 100%;
+}
+
+/* Icon Styles */
+.ds-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.ds-button__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ds-button__label {
+  display: inline-block;
+}
+
+/* Size Variations */
+.ds-button--size-S {
+  font-size: 14px;
+  padding: 4px 8px;
+  min-height: 32px;
+}
+
+.ds-button--size-S .ds-button__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.ds-button--size-M {
+  font-size: 16px;
+  padding: 6px 8px;
+  min-height: 36px;
+  letter-spacing: -0.5px;
+}
+
+.ds-button--size-L {
+  font-size: 16px;
+  padding: 8px;
+  min-height: 40px;
+  letter-spacing: -0.5px;
+}
+
+/* Icon-only (Figma Variant=Icon): square hit target, equal padding, no text gap */
+.ds-button--icon-only {
+  gap: 0;
+  min-width: unset;
+}
+
+.ds-button--icon-only.ds-button--size-S {
+  padding: 4px;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+}
+
+.ds-button--icon-only.ds-button--size-S .ds-button__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.ds-button--icon-only.ds-button--size-M {
+  padding: 6px;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+}
+
+.ds-button--icon-only.ds-button--size-L {
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+}
+
+.ds-button--icon-only.ds-button--size-M .ds-button__icon,
+.ds-button--icon-only.ds-button--size-L .ds-button__icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Link type resets padding — restore icon-only square sizing */
+.ds-button--icon-only.ds-button--type-link {
+  border-bottom: none;
+  border-radius: 4px;
+  min-height: unset;
+}
+
+.ds-button--icon-only.ds-button--type-link.ds-button--size-S {
+  padding: 4px;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+}
+
+.ds-button--icon-only.ds-button--type-link.ds-button--size-M {
+  padding: 6px;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+}
+
+.ds-button--icon-only.ds-button--type-link.ds-button--size-L {
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+}
+
+/* Shared focus ring (Figma: black outer + white inner) */
+.ds-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px rgb(0, 0, 0), inset 0 0 0 2px rgb(255, 255, 255);
+}
+
+/* Filled buttons: focus keeps default background */
+.ds-button--type-primary:focus-visible {
+  box-shadow: 0 0 0 1px rgb(255, 255, 255), inset 0 0 0 2px rgb(255, 255, 255);
+}
+
+/* Disabled: filled types use 40% white overlay on default color */
+.ds-button--type-primary:disabled,
+.ds-button--type-primary.ds-button--disabled {
+  opacity: 1;
+}
+
+/* PRIMARY TYPE - Filled buttons */
+/* Primary Category + Primary Type */
+.ds-button--category-primary.ds-button--type-primary {
+  background-color: rgb(28, 64, 202); /* Primary-80 */
+  color: white;
+}
+
+.ds-button--category-primary.ds-button--type-primary:hover:not(:disabled) {
+  background-color: rgb(4, 35, 154); /* Primary-100 */
+}
+
+.ds-button--category-primary.ds-button--type-primary:active:not(:disabled) {
+  background-color: rgb(2, 25, 114); /* Primary-110 */
+}
+
+.ds-button--category-primary.ds-button--type-primary:disabled,
+.ds-button--category-primary.ds-button--type-primary.ds-button--disabled {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
+    rgb(28, 64, 202);
+  color: white;
+}
+
+/* Warning Category + Primary Type */
+.ds-button--category-warning.ds-button--type-primary {
+  background-color: rgb(185, 79, 4); /* Orange-80 */
+  color: white;
+}
+
+.ds-button--category-warning.ds-button--type-primary:hover:not(:disabled) {
+  background-color: rgb(100, 44, 2); /* Orange-100 */
+}
+
+.ds-button--category-warning.ds-button--type-primary:active:not(:disabled) {
+  background-color: rgb(100, 44, 2); /* Orange-100 */
+}
+
+.ds-button--category-warning.ds-button--type-primary:disabled,
+.ds-button--category-warning.ds-button--type-primary.ds-button--disabled {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
+    rgb(185, 79, 4);
+  color: white;
+}
+
+/* Error Category + Primary Type */
+.ds-button--category-error.ds-button--type-primary {
+  background-color: rgb(153, 8, 0); /* Red-80 */
+  color: white;
+}
+
+.ds-button--category-error.ds-button--type-primary:hover:not(:disabled) {
+  background-color: rgb(92, 0, 17); /* Red-100 */
+}
+
+.ds-button--category-error.ds-button--type-primary:active:not(:disabled) {
+  background-color: rgb(92, 0, 17); /* Red-100 */
+}
+
+.ds-button--category-error.ds-button--type-primary:disabled,
+.ds-button--category-error.ds-button--type-primary.ds-button--disabled {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
+    rgb(153, 8, 0);
+  color: white;
+}
+
+/* Success Category + Primary Type */
+.ds-button--category-success.ds-button--type-primary {
+  background-color: rgb(0, 87, 40); /* Green-80 */
+  color: white;
+}
+
+.ds-button--category-success.ds-button--type-primary:hover:not(:disabled) {
+  background-color: rgb(0, 61, 28); /* Green-100 */
+}
+
+.ds-button--category-success.ds-button--type-primary:active:not(:disabled) {
+  background-color: rgb(0, 61, 28); /* Green-100 */
+}
+
+.ds-button--category-success.ds-button--type-primary:disabled,
+.ds-button--category-success.ds-button--type-primary.ds-button--disabled {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
+    rgb(0, 87, 40);
+  color: white;
+}
+
+/* SECONDARY TYPE - Outlined buttons */
+.ds-button--type-secondary {
+  background-color: white;
+  border: 2px solid transparent;
+}
+
+/* Primary Category + Secondary Type */
+.ds-button--category-primary.ds-button--type-secondary {
+  border-color: rgb(28, 64, 202); /* Primary-80 */
+  color: rgb(28, 64, 202);
+}
+
+.ds-button--category-primary.ds-button--type-secondary:hover:not(:disabled) {
+  background-color: rgb(210, 219, 253); /* Primary-30 */
+}
+
+.ds-button--category-primary.ds-button--type-secondary:active:not(:disabled) {
+  background-color: rgb(172, 189, 254); /* Primary-40 */
+}
+
+.ds-button--category-primary.ds-button--type-secondary:disabled,
+.ds-button--category-primary.ds-button--type-secondary.ds-button--disabled {
+  background-color: rgb(246, 247, 247); /* Neutral-20 */
+  border-color: rgb(154, 161, 166); /* Neutral-90 */
+  color: rgb(154, 161, 166);
+}
+
+/* Warning Category + Secondary Type */
+.ds-button--category-warning.ds-button--type-secondary {
+  border-color: rgb(185, 79, 4); /* Orange-80 */
+  color: rgb(185, 79, 4);
+}
+
+.ds-button--category-warning.ds-button--type-secondary:hover:not(:disabled) {
+  background-color: rgb(255, 245, 235); /* Orange-20 */
+}
+
+.ds-button--category-warning.ds-button--type-secondary:active:not(:disabled) {
+  background-color: rgb(253, 195, 150); /* Orange-40 */
+}
+
+.ds-button--category-warning.ds-button--type-secondary:disabled,
+.ds-button--category-warning.ds-button--type-secondary.ds-button--disabled {
+  background-color: rgb(246, 247, 247);
+  border-color: rgb(154, 161, 166);
+  color: rgb(154, 161, 166);
+}
+
+/* Error Category + Secondary Type */
+.ds-button--category-error.ds-button--type-secondary {
+  border-color: rgb(153, 8, 0); /* Red-80 */
+  color: rgb(153, 8, 0);
+}
+
+.ds-button--category-error.ds-button--type-secondary:hover:not(:disabled) {
+  background-color: rgb(255, 236, 235); /* Red-20 */
+}
+
+.ds-button--category-error.ds-button--type-secondary:active:not(:disabled) {
+  background-color: rgb(255, 187, 184); /* Red-40 */
+}
+
+.ds-button--category-error.ds-button--type-secondary:disabled,
+.ds-button--category-error.ds-button--type-secondary.ds-button--disabled {
+  background-color: rgb(246, 247, 247);
+  border-color: rgb(154, 161, 166);
+  color: rgb(154, 161, 166);
+}
+
+/* Success Category + Secondary Type */
+.ds-button--category-success.ds-button--type-secondary {
+  border-color: rgb(0, 87, 40); /* Green-80 */
+  color: rgb(0, 87, 40);
+}
+
+.ds-button--category-success.ds-button--type-secondary:hover:not(:disabled) {
+  background-color: rgb(218, 251, 232); /* Green-20 */
+}
+
+.ds-button--category-success.ds-button--type-secondary:active:not(:disabled) {
+  background-color: rgb(139, 223, 178); /* Green-40 */
+}
+
+.ds-button--category-success.ds-button--type-secondary:disabled,
+.ds-button--category-success.ds-button--type-secondary.ds-button--disabled {
+  background-color: rgb(246, 247, 247);
+  border-color: rgb(154, 161, 166);
+  color: rgb(154, 161, 166);
+}
+
+/* TERTIARY TYPE - Text with background on hover */
+.ds-button--type-tertiary {
+  background-color: transparent;
+}
+
+/* Primary Category + Tertiary Type */
+.ds-button--category-primary.ds-button--type-tertiary {
+  color: rgb(28, 64, 202); /* Primary-80 */
+}
+
+.ds-button--category-primary.ds-button--type-tertiary:hover:not(:disabled) {
+  background-color: rgb(210, 219, 253); /* Primary-30 */
+}
+
+.ds-button--category-primary.ds-button--type-tertiary:active:not(:disabled) {
+  background-color: rgb(172, 189, 254); /* Primary-40 */
+}
+
+.ds-button--category-primary.ds-button--type-tertiary:disabled,
+.ds-button--category-primary.ds-button--type-tertiary.ds-button--disabled {
+  background-color: transparent;
+  color: rgb(134, 142, 148); /* Neutral-100 */
+}
+
+/* Warning Category + Tertiary Type */
+.ds-button--category-warning.ds-button--type-tertiary {
+  color: rgb(185, 79, 4); /* Orange-80 */
+}
+
+.ds-button--category-warning.ds-button--type-tertiary:hover:not(:disabled) {
+  background-color: rgb(255, 245, 235); /* Orange-20 */
+}
+
+.ds-button--category-warning.ds-button--type-tertiary:active:not(:disabled) {
+  background-color: rgb(253, 195, 150); /* Orange-40 */
+}
+
+.ds-button--category-warning.ds-button--type-tertiary:disabled,
+.ds-button--category-warning.ds-button--type-tertiary.ds-button--disabled {
+  background-color: transparent;
+  color: rgb(134, 142, 148);
+}
+
+/* Error Category + Tertiary Type */
+.ds-button--category-error.ds-button--type-tertiary {
+  color: rgb(153, 8, 0); /* Red-80 */
+}
+
+.ds-button--category-error.ds-button--type-tertiary:hover:not(:disabled) {
+  background-color: rgb(255, 236, 235); /* Red-20 */
+}
+
+.ds-button--category-error.ds-button--type-tertiary:active:not(:disabled) {
+  background-color: rgb(255, 187, 184); /* Red-40 */
+}
+
+.ds-button--category-error.ds-button--type-tertiary:disabled,
+.ds-button--category-error.ds-button--type-tertiary.ds-button--disabled {
+  background-color: transparent;
+  color: rgb(134, 142, 148);
+}
+
+/* Success Category + Tertiary Type */
+.ds-button--category-success.ds-button--type-tertiary {
+  color: rgb(0, 87, 40); /* Green-80 */
+}
+
+.ds-button--category-success.ds-button--type-tertiary:hover:not(:disabled) {
+  background-color: rgb(218, 251, 232); /* Green-20 */
+}
+
+.ds-button--category-success.ds-button--type-tertiary:active:not(:disabled) {
+  background-color: rgb(139, 223, 178); /* Green-40 */
+}
+
+.ds-button--category-success.ds-button--type-tertiary:disabled,
+.ds-button--category-success.ds-button--type-tertiary.ds-button--disabled {
+  background-color: transparent;
+  color: rgb(134, 142, 148);
+}
+
+/* LINK TYPE - Bottom border only */
+.ds-button--type-link {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 0;
+  min-height: auto;
+  gap: 2px;
+  text-decoration: none;
+}
+
+.ds-button--type-link:focus-visible {
+  border-radius: 4px;
+}
+
+/* Primary Category + Link Type */
+.ds-button--category-primary.ds-button--type-link {
+  color: rgb(28, 64, 202); /* Primary-80 */
+  border-bottom-color: rgb(28, 64, 202);
+}
+
+.ds-button--category-primary.ds-button--type-link:hover:not(:disabled) {
+  color: rgb(4, 35, 154); /* Primary-100 */
+  border-bottom-color: rgb(4, 35, 154);
+}
+
+.ds-button--category-primary.ds-button--type-link:active:not(:disabled) {
+  color: rgb(2, 25, 114); /* Primary-110 */
+  border-bottom-color: rgb(2, 25, 114);
+}
+
+.ds-button--category-primary.ds-button--type-link:disabled,
+.ds-button--category-primary.ds-button--type-link.ds-button--disabled {
+  color: rgb(154, 161, 166); /* Neutral-90 */
+  border-bottom-color: rgb(154, 161, 166);
+}
+
+/* Warning Category + Link Type */
+.ds-button--category-warning.ds-button--type-link {
+  color: rgb(185, 79, 4); /* Orange-80 */
+  border-bottom-color: rgb(185, 79, 4);
+}
+
+.ds-button--category-warning.ds-button--type-link:hover:not(:disabled) {
+  color: rgb(100, 44, 2); /* Orange-100 */
+  border-bottom-color: rgb(100, 44, 2);
+}
+
+.ds-button--category-warning.ds-button--type-link:active:not(:disabled) {
+  color: rgb(100, 44, 2);
+  border-bottom-color: rgb(100, 44, 2);
+}
+
+.ds-button--category-warning.ds-button--type-link:disabled,
+.ds-button--category-warning.ds-button--type-link.ds-button--disabled {
+  color: rgb(154, 161, 166);
+  border-bottom-color: rgb(154, 161, 166);
+}
+
+/* Error Category + Link Type */
+.ds-button--category-error.ds-button--type-link {
+  color: rgb(153, 8, 0); /* Red-80 */
+  border-bottom-color: rgb(153, 8, 0);
+}
+
+.ds-button--category-error.ds-button--type-link:hover:not(:disabled) {
+  color: rgb(92, 0, 17); /* Red-100 */
+  border-bottom-color: rgb(92, 0, 17);
+}
+
+.ds-button--category-error.ds-button--type-link:active:not(:disabled) {
+  color: rgb(92, 0, 17);
+  border-bottom-color: rgb(92, 0, 17);
+}
+
+.ds-button--category-error.ds-button--type-link:disabled,
+.ds-button--category-error.ds-button--type-link.ds-button--disabled {
+  color: rgb(154, 161, 166);
+  border-bottom-color: rgb(154, 161, 166);
+}
+
+/* Success Category + Link Type */
+.ds-button--category-success.ds-button--type-link {
+  color: rgb(0, 87, 40); /* Green-80 */
+  border-bottom-color: rgb(0, 87, 40);
+}
+
+.ds-button--category-success.ds-button--type-link:hover:not(:disabled) {
+  color: rgb(0, 61, 28); /* Green-100 */
+  border-bottom-color: rgb(0, 61, 28);
+}
+
+.ds-button--category-success.ds-button--type-link:active:not(:disabled) {
+  color: rgb(0, 61, 28);
+  border-bottom-color: rgb(0, 61, 28);
+}
+
+.ds-button--category-success.ds-button--type-link:disabled,
+.ds-button--category-success.ds-button--type-link.ds-button--disabled {
+  color: rgb(154, 161, 166);
+  border-bottom-color: rgb(154, 161, 166);
+}
+
+/* Storybook: force a visual state without user interaction */
+.ds-button[data-force-state='hover']:not(:disabled),
+.ds-button[data-force-state='hover'].ds-button--disabled {
+  pointer-events: none;
+}
+
+.ds-button[data-force-state='focus']:not(:disabled) {
+  pointer-events: none;
+}
+
+.ds-button[data-force-state='click']:not(:disabled) {
+  pointer-events: none;
+}
+
+.ds-button[data-force-state='hover'].ds-button--category-primary.ds-button--type-primary {
+  background-color: rgb(4, 35, 154);
+}
+
+.ds-button[data-force-state='click'].ds-button--category-primary.ds-button--type-primary {
+  background-color: rgb(2, 25, 114);
+}
+
+.ds-button[data-force-state='hover'].ds-button--category-primary.ds-button--type-secondary {
+  background-color: rgb(210, 219, 253);
+}
+
+.ds-button[data-force-state='click'].ds-button--category-primary.ds-button--type-secondary {
+  background-color: rgb(172, 189, 254);
+}
+
+.ds-button[data-force-state='hover'].ds-button--category-primary.ds-button--type-tertiary {
+  background-color: rgb(210, 219, 253);
+}
+
+.ds-button[data-force-state='click'].ds-button--category-primary.ds-button--type-tertiary {
+  background-color: rgb(172, 189, 254);
+}
+
+.ds-button[data-force-state='hover'].ds-button--category-primary.ds-button--type-link {
+  color: rgb(4, 35, 154);
+  border-bottom-color: rgb(4, 35, 154);
+}
+
+.ds-button[data-force-state='click'].ds-button--category-primary.ds-button--type-link {
+  color: rgb(2, 25, 114);
+  border-bottom-color: rgb(2, 25, 114);
+}
+
+.ds-button[data-force-state='focus'].ds-button--type-primary {
+  box-shadow: 0 0 0 1px rgb(255, 255, 255), inset 0 0 0 2px rgb(255, 255, 255);
+}
+
+.ds-button[data-force-state='focus'].ds-button--type-secondary,
+.ds-button[data-force-state='focus'].ds-button--type-tertiary {
+  box-shadow: 0 0 0 1px rgb(0, 0, 0), inset 0 0 0 2px rgb(255, 255, 255);
+}
+
+.ds-button[data-force-state='focus'].ds-button--type-link {
+  box-shadow: 0 0 0 1px rgb(0, 0, 0), inset 0 0 0 2px rgb(255, 255, 255);
+  border-radius: 4px;
+}
+
+.ds-button[data-force-state='disabled'].ds-button--category-primary.ds-button--type-primary {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
+    rgb(28, 64, 202);
+  color: white;
+}
+
+.ds-button[data-force-state='disabled'].ds-button--category-primary.ds-button--type-secondary {
+  background-color: rgb(246, 247, 247);
+  border-color: rgb(154, 161, 166);
+  color: rgb(154, 161, 166);
+}
+
+.ds-button[data-force-state='disabled'].ds-button--category-primary.ds-button--type-tertiary {
+  background-color: transparent;
+  color: rgb(134, 142, 148);
+}
+
+.ds-button[data-force-state='disabled'].ds-button--category-primary.ds-button--type-link {
+  color: rgb(154, 161, 166);
+  border-bottom-color: rgb(154, 161, 166);
+}

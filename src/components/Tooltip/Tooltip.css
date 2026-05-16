@@ -1,0 +1,119 @@
+/* Tooltip Wrapper */
+.ds-tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.ds-tooltip-trigger {
+  display: inline-flex;
+}
+
+/* Base Tooltip Styles */
+.ds-tooltip {
+  position: absolute;
+  display: inline-flex;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0px;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ds-tooltip--visible {
+  opacity: 1;
+}
+
+.ds-tooltip__content {
+  background-color: rgb(53, 66, 77); /* Neutral-120 */
+  color: white;
+  padding: 2px 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-tooltip__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(53, 66, 77); /* Neutral-120 */
+  flex-shrink: 0;
+}
+
+/* Direction: Top (tooltip appears above, arrow points down) */
+.ds-tooltip--top {
+  flex-direction: column;
+  align-items: center;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 4px;
+}
+
+.ds-tooltip--top .ds-tooltip__arrow {
+  width: 16px;
+  height: 5px;
+}
+
+.ds-tooltip--top .ds-tooltip__arrow svg {
+  transform: rotate(180deg);
+}
+
+/* Direction: Bottom (tooltip appears below, arrow points up) */
+.ds-tooltip--bottom {
+  flex-direction: column-reverse;
+  align-items: center;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 4px;
+}
+
+.ds-tooltip--bottom .ds-tooltip__arrow {
+  width: 16px;
+  height: 5px;
+}
+
+/* Direction: Left (tooltip appears on left, arrow points right) */
+.ds-tooltip--left {
+  flex-direction: row;
+  align-items: center;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: 4px;
+}
+
+.ds-tooltip--left .ds-tooltip__arrow {
+  width: 5px;
+  height: 16px;
+}
+
+.ds-tooltip--left .ds-tooltip__arrow svg {
+  transform: rotate(-90deg);
+}
+
+/* Direction: Right (tooltip appears on right, arrow points left) */
+.ds-tooltip--right {
+  flex-direction: row-reverse;
+  align-items: center;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 4px;
+}
+
+.ds-tooltip--right .ds-tooltip__arrow {
+  width: 5px;
+  height: 16px;
+}
+
+.ds-tooltip--right .ds-tooltip__arrow svg {
+  transform: rotate(90deg);
+}

@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif;
+  --color-brand-600: #1c40ca;
+  --color-brand-700: #04239a;
+}

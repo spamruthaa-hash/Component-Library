@@ -1,0 +1,20 @@
+<style>
+  .sidebar-header a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    overflow: visible;
+  }
+
+  /* Storybook defaults cap brand images at 150px; widen for the full wordmark + mark */
+  .sidebar-header img {
+    display: block !important;
+    max-height: 40px !important;
+    height: auto !important;
+    width: auto !important;
+    max-width: min(100%, 220px) !important;
+    object-fit: contain;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+</style>

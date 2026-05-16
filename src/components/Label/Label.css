@@ -1,0 +1,50 @@
+/* Base Label Styles */
+.ds-label {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0px;
+  
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 16px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.ds-label__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.ds-label__text {
+  display: inline-block;
+}
+
+/* In Progress Type (Blue) */
+.ds-label--in-progress {
+  background-color: rgb(230, 244, 255); /* Blue-20 */
+  border-color: rgb(145, 202, 255); /* Blue-40 */
+  color: rgb(5, 102, 237); /* Blue-60 */
+}
+
+/* Paused Type (Orange) */
+.ds-label--paused {
+  background-color: rgb(255, 245, 235); /* Orange-20 */
+  border-color: rgb(253, 195, 150); /* Orange-40 */
+  color: rgb(230, 106, 5); /* Orange-60 */
+}
+
+/* Completed Type (Green) */
+.ds-label--completed {
+  background-color: rgb(218, 251, 232); /* Green-20 */
+  border-color: rgb(139, 223, 178); /* Green-40 */
+  color: rgb(0, 122, 57); /* Green-60 */
+}
